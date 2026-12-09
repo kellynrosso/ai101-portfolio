@@ -1,1352 +1,1323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kellyn Rosso's AI, psychology, technology, and creative development portfolio.">
-  <title>Kellyn Rosso | Creative AI Portfolio</title>
-
-  <style>
-    :root {
-      --background: #f6f5ef;
-      --surface: #ffffff;
-      --text: #24372e;
-      --muted: #526359;
-      --accent: #315d48;
-      --light: #e4ece2;
-      --border: #d3ded3;
-      --cream: #eee9dd;
-      --shadow: 0 15px 45px rgba(36, 55, 46, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.75;
-    }
-
-    h1, h2, h3 {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-weight: 400;
-      line-height: 1.15;
-    }
-
-    h1 {
-      font-size: clamp(3rem, 7vw, 6rem);
-      letter-spacing: -0.05em;
-      margin: 20px 0;
-    }
-
-    h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin: 0 0 22px;
-    }
-
-    h3 {
-      font-size: 1.8rem;
-      margin: 12px 0;
-    }
-
-    h4 {
-      margin-bottom: 8px;
-    }
-
-    p {
-      margin: 0 0 18px;
-    }
-
-    a {
-      color: var(--accent);
-      text-underline-offset: 4px;
-    }
-
-    a:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid #a04a18;
-      outline-offset: 5px;
-    }
-
-    img, video {
-      max-width: 100%;
-      display: block;
-      border-radius: 16px;
-    }
-
-    section {
-      scroll-margin-top: 100px;
-    }
-
-    .container {
-      width: min(1180px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: -100px;
-      left: 10px;
-      padding: 12px;
-      background: white;
-      z-index: 100;
-    }
-
-    .skip-link:focus {
-      top: 10px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(246, 245, 239, 0.97);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(15px);
-    }
-
-    .navigation {
-      min-height: 75px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      font-family: Georgia, serif;
-      font-size: 1.4rem;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-
-    nav a {
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    .hero {
-      padding: 100px 0 85px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      font-size: 0.75rem;
-      font-weight: bold;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 15px;
-    }
-
-    .hero-description {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 650px;
-    }
-
-    .hero-art {
-      min-height: 350px;
-      background: linear-gradient(145deg, #dce7d8, #eee9dd);
-      border-radius: 48% 48% 22px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-    }
-
-    .hero-art svg {
-      width: 100%;
-      max-width: 280px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 24px 0;
-    }
-
-    .button {
-      display: inline-block;
-      background: var(--accent);
-      color: white;
-      padding: 13px 24px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      text-decoration: none;
-      border: 1px solid var(--accent);
-    }
-
-    .button:hover {
-      background: #234735;
-    }
-
-    .button.secondary {
-      background: transparent;
-      color: var(--accent);
-    }
-
-    .button.secondary:hover {
-      background: var(--light);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--light);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 25px;
-      text-align: center;
-      margin-bottom: 85px;
-    }
-
-    .stat strong {
-      display: block;
-      font-family: Georgia, serif;
-      font-size: 2.5rem;
-      font-weight: normal;
-    }
-
-    .stat span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .section-heading {
-      margin-bottom: 30px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      max-width: 750px;
-    }
-
-    .section-space {
-      margin-bottom: 85px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .card-content {
-      padding: clamp(22px, 4vw, 40px);
-    }
-
-    .thumbnail {
-      min-height: 250px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 35px;
-      background: linear-gradient(145deg, #d7e5d3, #f0ede2);
-    }
-
-    .thumbnail strong {
-      font-family: Georgia, serif;
-      font-size: clamp(1.8rem, 4vw, 3.5rem);
-      font-weight: normal;
-    }
-
-    .thumbnail span {
-      font-size: 0.8rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-top: 12px;
-    }
-
-    .featured-thumbnail {
-      min-height: 350px;
-      background: linear-gradient(135deg, #244b38, #54765a);
-      color: white;
-    }
-
-    .film-thumbnail {
-      background: linear-gradient(135deg, #e8ddc6, #d4dfd1);
-    }
-
-    .project-image {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 0;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 18px 0;
-    }
-
-    .tag {
-      padding: 5px 12px;
-      background: var(--light);
-      border-radius: 30px;
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    .pipeline {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin: 25px 0;
-    }
-
-    .pipeline-step {
-      background: var(--light);
-      border-radius: 12px;
-      padding: 18px 12px;
-    }
-
-    .pipeline-step strong {
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .pipeline-step span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .step-number {
-      font-family: Georgia, serif;
-      font-size: 1.8rem !important;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .media-placeholder {
-      border: 2px dashed var(--border);
-      background: var(--background);
-      border-radius: 14px;
-      padding: 35px 20px;
-      text-align: center;
-      margin: 25px 0;
-      color: var(--muted);
-    }
-
-    .media-placeholder p {
-      margin: 5px 0;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 25px;
-    }
-
-    .ai-use {
-      background: var(--light);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 12px 12px 0;
-      padding: 20px;
-      margin: 25px 0;
-    }
-
-    .ai-use h4 {
-      margin-top: 0;
-    }
-
-    .ai-use p:last-child {
-      margin-bottom: 0;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 25px;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      list-style: none;
-      padding: 0;
-      gap: 10px;
-    }
-
-    .skills li {
-      background: var(--light);
-      padding: 8px 14px;
-      border-radius: 30px;
-      font-size: 0.85rem;
-    }
-
-    .resume-list {
-      padding-left: 22px;
-    }
-
-    .resume-list li {
-      margin-bottom: 15px;
-    }
-
-    .note {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .pending {
-      padding: 18px;
-      background: var(--cream);
-      border-radius: 10px;
-    }
-
-    footer {
-      background: #243c30;
-      color: #ffffff;
-      padding: 45px 0;
-    }
-
-    footer a {
-      color: white;
-    }
-
-    footer p {
-      margin-bottom: 6px;
-    }
-
-    @media (max-width: 800px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 55px 0;
-      }
-
-      .hero-art {
-        min-height: 260px;
-      }
-
-      .project-grid,
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .pipeline {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .navigation {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 15px 0;
-        gap: 8px;
-      }
-
-      nav {
-        gap: 15px;
-      }
-
-      section {
-        scroll-margin-top: 150px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        width: calc(100% - 28px);
-      }
-
-      .stats {
-        padding: 18px 8px;
-      }
-
-      .stat strong {
-        font-size: 1.8rem;
-      }
-
-      .stat span {
-        font-size: 0.72rem;
-      }
-
-      .featured-thumbnail {
-        min-height: 250px;
-      }
-
-      .pipeline {
-        grid-template-columns: 1fr;
-      }
-
-      .button {
-        width: 100%;
-        text-align: center;
-      }
-
-      .section-space {
-        margin-bottom: 55px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kellyn Rosso's portfolio exploring psychology, artificial intelligence, creativity, and holistic wellness.">
+<title>Kellyn Rosso | Creative AI Portfolio</title>
+
+<style>
+:root {
+  --background: #f6f5ef;
+  --surface: #ffffff;
+  --text: #24372e;
+  --muted: #526359;
+  --accent: #315d48;
+  --light: #e4ece2;
+  --border: #d3ded3;
+  --cream: #eee9dd;
+  --shadow: 0 15px 45px rgba(36,55,46,.08);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.75;
+}
+
+h1,h2,h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(3rem,7vw,6rem);
+  letter-spacing: -.05em;
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: clamp(2rem,4vw,3rem);
+  margin: 0 0 22px;
+}
+
+h3 {
+  font-size: 1.8rem;
+  margin: 12px 0 20px;
+}
+
+h4 { margin-bottom: 8px; }
+
+p { margin: 0 0 18px; }
+
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+a:focus-visible, video:focus-visible, summary:focus-visible {
+  outline: 3px solid #a04a18;
+  outline-offset: 5px;
+}
+
+img,video {
+  max-width: 100%;
+  display: block;
+}
+
+section { scroll-margin-top: 120px; }
+
+.container {
+  width: min(1180px,calc(100% - 40px));
+  margin: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 10px;
+  padding: 12px;
+  background: white;
+  z-index: 100;
+}
+
+.skip-link:focus { top: 10px; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(246,245,239,.97);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.navigation {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-family: Georgia,serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: bold;
+}
+
+nav a:hover { text-decoration: underline; }
+
+.hero {
+  padding: 90px 0 70px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: .75rem;
+  font-weight: bold;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 650px;
+}
+
+.hero-art {
+  min-height: 350px;
+  background: linear-gradient(145deg,#dce7d8,#eee9dd);
+  border-radius: 48% 48% 22px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.hero-art svg {
+  width: 100%;
+  max-width: 280px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 13px 24px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+
+.button:hover { background: #234735; }
+
+.button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button.secondary:hover { background: var(--light); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  margin-bottom: 75px;
+}
+
+.stat strong {
+  display: block;
+  font-family: Georgia,serif;
+  font-size: 2.5rem;
+  font-weight: normal;
+}
+
+.stat span {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.section-heading { margin-bottom: 30px; }
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 750px;
+}
+
+.section-space { margin-bottom: 80px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.card-content {
+  padding: clamp(22px,4vw,40px);
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background: var(--light);
+}
+
+.featured-image {
+  width: 100%;
+  max-height: 580px;
+  object-fit: contain;
+  background: #20382c;
+}
+
+.film-image {
+  object-position: center 42%;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.tag {
+  padding: 5px 12px;
+  background: var(--light);
+  border-radius: 30px;
+  font-size: .78rem;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.pipeline-step {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 18px 12px;
+}
+
+.pipeline-step strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.pipeline-step span {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.step-number {
+  font-family: Georgia,serif;
+  font-size: 1.8rem !important;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.video-wrap {
+  margin: 30px 0;
+  padding: 20px;
+  background: var(--light);
+  border-radius: 16px;
+}
+
+.video-wrap video {
+  width: 100%;
+  border-radius: 12px;
+  background: #17291f;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 25px;
+}
+
+.ai-use {
+  background: var(--light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding: 20px;
+  margin: 25px 0;
+}
+
+.ai-use h4 { margin-top: 0; }
+
+.ai-use p:last-child { margin-bottom: 0; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 25px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  gap: 10px;
+}
+
+.skills li {
+  background: var(--light);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: .85rem;
+}
+
+.resume-list { padding-left: 22px; }
+
+.resume-list li { margin-bottom: 15px; }
+
+.note {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.pending {
+  padding: 18px;
+  background: var(--cream);
+  border-radius: 10px;
+}
+
+.evidence {
+  padding: 25px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 25px 0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.controls li {
+  background: var(--light);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: .9rem;
+}
+
+kbd {
+  font-family: inherit;
+  font-weight: bold;
+}
+
+footer {
+  background: #243c30;
+  color: white;
+  padding: 45px 0;
+}
+
+footer a { color: white; }
+
+footer p { margin-bottom: 6px; }
+
+@media(max-width:800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 0;
+  }
+
+  .hero-art { min-height: 260px; }
+
+  .project-grid,.about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .navigation {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 0;
+    gap: 8px;
+  }
+
+  nav { gap: 15px; }
+
+  section { scroll-margin-top: 150px; }
+}
+
+@media(max-width:480px) {
+  .container { width: calc(100% - 28px); }
+
+  .stats { padding: 18px 8px; }
+
+  .stat strong { font-size: 1.8rem; }
+
+  .stat span { font-size: .72rem; }
+
+  .pipeline,.controls {
+    grid-template-columns: 1fr;
+  }
+
+  .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .section-space { margin-bottom: 55px; }
+
+  .video-wrap { padding: 12px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
 </head>
 
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <header>
-    <div class="container navigation">
-      <a class="brand" href="#home">Kellyn Rosso.</a>
+<header>
+  <div class="container navigation">
+    <a class="brand" href="#home">Kellyn Rosso.</a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#resume">Resume</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#changelog">Updates</a>
+    </nav>
+  </div>
+</header>
 
-      <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#resume">Resume</a>
-        <a href="#reflection">Reflection</a>
-      </nav>
+<main id="main" class="container">
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div>
+    <p class="eyebrow">
+      Psychology · Technology · Creativity
+    </p>
+
+    <h1>Where psychology meets innovation.</h1>
+
+    <p class="hero-description">
+      Hi, I'm Kellyn! I am a psychology student exploring
+      the intersection of artificial intelligence, human
+      consciousness, creativity, and holistic wellness.
+    </p>
+
+    <p class="hero-description">
+      This portfolio showcases how I turn ideas into
+      interactive digital experiences through research,
+      design, and AI-assisted development.
+    </p>
+
+    <div class="buttons">
+      <a class="button" href="#projects">Explore my work</a>
+      <a class="button secondary" href="#about">About me</a>
     </div>
-  </header>
+  </div>
 
-  <main id="main" class="container">
+  <div class="hero-art">
+    <svg viewBox="0 0 300 320"
+         role="img"
+         aria-labelledby="botanical-title">
+      <title id="botanical-title">
+        Botanical illustration representing personal growth
+      </title>
 
-    <!-- HERO SECTION -->
+      <circle cx="150" cy="145" r="115" fill="#f5f2e8"/>
 
-    <section class="hero" id="home">
+      <path d="M150 270 Q135 170 165 45"
+            fill="none" stroke="#315d48" stroke-width="4"/>
 
-      <div>
-        <p class="eyebrow">
-          Psychology · Technology · Creativity
+      <path d="M150 220 Q40 215 48 130 Q125 130 150 220"
+            fill="#719477"/>
+
+      <path d="M147 180 Q240 180 252 100 Q175 100 147 180"
+            fill="#496e50"/>
+
+      <path d="M152 145 Q65 130 80 65 Q145 70 152 145"
+            fill="#8da58a"/>
+
+      <path d="M160 110 Q225 85 215 25 Q155 45 160 110"
+            fill="#315d48"/>
+
+      <path d="M150 270 Q205 255 220 210 Q165 205 150 270"
+            fill="#a7b69b"/>
+
+      <circle cx="55" cy="65" r="5" fill="#b3a47e"/>
+      <circle cx="245" cy="225" r="7" fill="#b3a47e"/>
+    </svg>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <strong>03</strong>
+    <span>Featured AI Projects</span>
+  </div>
+  <div class="stat">
+    <strong>01</strong>
+    <span>Interactive 3D Game</span>
+  </div>
+  <div class="stat">
+    <strong>2026</strong>
+    <span>Creative Portfolio</span>
+  </div>
+</div>
+
+<!-- FEATURED GAME -->
+
+<section id="projects" class="section-space">
+
+  <div class="section-heading">
+    <p class="eyebrow">01 / Featured project</p>
+    <h2>My creative work</h2>
+    <p>
+      Projects developed throughout AI 101:
+      Generative AI Studio at Alvernia University.
+    </p>
+  </div>
+
+  <article class="card">
+
+    <img class="featured-image"
+         src="game-thumbnail.jpg"
+         alt="Screenshot of the Growing Thoughts first-person greenhouse game">
+
+    <div class="card-content">
+
+      <p class="eyebrow">Final project · 3D game development</p>
+
+      <h2>Growing Thoughts — 3D Game</h2>
+
+      <p>
+        A cozy first-person greenhouse experience combining
+        journaling, mindfulness, exploration, and virtual
+        plant growth.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Godot</span>
+        <span class="tag">Game Design</span>
+        <span class="tag">AI-Assisted Coding</span>
+        <span class="tag">3D Development</span>
+        <span class="tag">Playtesting</span>
+      </div>
+
+      <div class="buttons">
+        <a class="button"
+           href="https://vocal-pasca-80c7b4.netlify.app/growingthoughts-web/index.html"
+           target="_blank" rel="noopener noreferrer">
+          Play it
+        </a>
+
+        <a class="button secondary" href="#gameplay">
+          Watch gameplay
+        </a>
+      </div>
+
+      <p class="note">
+        Best experienced on a desktop or laptop.
+        Mobile gameplay has not yet been verified.
+        Journal entries are stored locally; avoid entering
+        sensitive personal information.
+      </p>
+
+      <!-- GAMEPLAY VIDEO -->
+
+      <div class="video-wrap" id="gameplay">
+
+        <h3>Gameplay Preview</h3>
+
+        <video controls
+               playsinline
+               preload="metadata"
+               poster="game-thumbnail.jpg"
+               aria-label="30-second Growing Thoughts gameplay demonstration">
+
+          <source src="gameplay.mp4" type="video/mp4">
+
+          Your browser does not support embedded video.
+          <a href="gameplay.mp4">Open the gameplay video.</a>
+
+        </video>
+
+        <p class="note" style="margin-top:12px;">
+          A 30-second silent recording demonstrating the
+          Growing Thoughts greenhouse game.
         </p>
 
-        <h1>Where psychology meets innovation.</h1>
+        <a href="gameplay.mp4"
+           target="_blank" rel="noopener noreferrer">
+          Open video separately
+        </a>
 
-        <p class="hero-description">
-          Hi, I'm Kellyn! I am a psychology student exploring
-          the intersection of artificial intelligence, human
-          consciousness, creativity, and holistic wellness.
-        </p>
+      </div>
 
-        <p class="hero-description">
-          This portfolio showcases how I turn ideas into
-          interactive digital experiences through research,
-          design, and AI-assisted development.
+      <!-- GAME CONTROLS -->
+
+      <h3>How to Play</h3>
+
+      <ul class="controls">
+        <li><kbd>WASD / Arrows</kbd> — Move</li>
+        <li><kbd>Mouse</kbd> — Look around</li>
+        <li><kbd>E / Space</kbd> — Water plants</li>
+        <li><kbd>J</kbd> — Open journal</li>
+        <li><kbd>B</kbd> — Open plant book</li>
+        <li><kbd>F5</kbd> — Save progress</li>
+        <li><kbd>Escape</kbd> — Release cursor</li>
+      </ul>
+
+      <p>
+        Explore the greenhouse, care for plants, earn virtual
+        coins, and reflect through journaling. There is no
+        formal win or lose condition. The experience is
+        designed around open-ended free play.
+      </p>
+
+      <!-- DEVELOPMENT PIPELINE -->
+
+      <h3>Development Process</h3>
+
+      <div class="pipeline">
+
+        <div class="pipeline-step">
+          <span class="step-number">01</span>
+          <strong>GDD</strong>
+          <span>
+            Defined the concept, gameplay loop, controls,
+            rewards, and intended experience.
+          </span>
+        </div>
+
+        <div class="pipeline-step">
+          <span class="step-number">02</span>
+          <strong>Agent Tasks</strong>
+          <span>
+            Organized development requirements and
+            documented acceptance checks.
+          </span>
+        </div>
+
+        <div class="pipeline-step">
+          <span class="step-number">03</span>
+          <strong>One-Shot V1</strong>
+          <span>
+            Used AI-assisted coding to establish
+            the initial game implementation.
+          </span>
+        </div>
+
+        <div class="pipeline-step">
+          <span class="step-number">04</span>
+          <strong>Playtesting</strong>
+          <span>
+            Reviewed gameplay, visuals, interactions,
+            and browser functionality.
+          </span>
+        </div>
+
+        <div class="pipeline-step">
+          <span class="step-number">05</span>
+          <strong>Final Version</strong>
+          <span>
+            Improved the greenhouse, resolved export
+            issues, and published the game.
+          </span>
+        </div>
+
+      </div>
+
+      <!-- DEVELOPMENT DOCUMENTS -->
+
+      <div class="evidence">
+
+        <p class="eyebrow">Behind the scenes</p>
+
+        <h3>Game Design Documentation</h3>
+
+        <p>
+          These documents explain the game's concept,
+          mechanics, development direction, and testing
+          requirements.
         </p>
 
         <div class="buttons">
-          <a class="button" href="#projects">
-            Explore my work
+
+          <a class="button"
+             href="https://github.com/kellynrosso/ai101-portfolio/blob/main/GDD.md"
+             target="_blank" rel="noopener noreferrer">
+            View Game Design Document
           </a>
 
-          <a class="button secondary" href="#about">
-            About me
+          <a class="button secondary"
+             href="https://github.com/kellynrosso/ai101-portfolio/blob/main/AGENT_TASKS.md"
+             target="_blank" rel="noopener noreferrer">
+            View Agent Tasks
           </a>
+
         </div>
+
+        <p class="note">
+          The agent task document is a retrospective
+          specification of the development direction,
+          rather than a recovered copy of the original
+          one-shot prompt. Its acceptance checks describe
+          intended tests, not confirmation that every
+          test passed.
+        </p>
+
       </div>
 
-      <div class="hero-art">
-        <svg viewBox="0 0 300 320"
-             role="img"
-             aria-labelledby="botanical-title">
+      <!-- GAME CASE STUDY -->
 
-          <title id="botanical-title">
-            Botanical illustration representing personal
-            growth, creativity, and wellness
-          </title>
+      <h3>Case Study</h3>
 
-          <circle cx="150" cy="145" r="115"
-                  fill="#f5f2e8"/>
+      <p>
+        Growing Thoughts is a 3D game that I created to
+        combine my interests in psychology, mental wellness,
+        and technology. I wanted to create something different
+        from traditional video games, where the purpose was
+        not to compete or win, but to give individuals a space
+        where they could relax and reflect. Players explore a
+        greenhouse, water plants, earn virtual coins, and
+        write journal entries.
+      </p>
 
-          <path d="M150 270 Q135 170 165 45"
-                fill="none"
-                stroke="#315d48"
-                stroke-width="4"/>
+      <p>
+        My game design document describes the concept,
+        gameplay loop, controls, and features. I used
+        ChatGPT to assist with developing the game in Godot.
+        The agent task document records the development
+        requirements, including movement, plant growth,
+        journaling, rewards, and saving progress. It is a
+        retrospective specification rather than the original
+        one-shot prompt.
+      </p>
 
-          <path d="M150 220 Q40 215 48 130
-                   Q125 130 150 220"
-                fill="#719477"/>
+      <p>
+        Throughout development, I made changes to the
+        greenhouse environment, plant visuals, and overall
+        experience. One of my biggest challenges was
+        resolving issues with exporting and building the
+        game. I continued testing and making changes until
+        I was able to publish a working browser version.
+        I also had my IT supervisor playtest the game,
+        and he provided positive feedback about its
+        functionality.
+      </p>
 
-          <path d="M147 180 Q240 180 252 100
-                   Q175 100 147 180"
-                fill="#496e50"/>
-
-          <path d="M152 145 Q65 130 80 65
-                   Q145 70 152 145"
-                fill="#8da58a"/>
-
-          <path d="M160 110 Q225 85 215 25
-                   Q155 45 160 110"
-                fill="#315d48"/>
-
-          <path d="M150 270 Q205 255 220 210
-                   Q165 205 150 270"
-                fill="#a7b69b"/>
-
-          <circle cx="55" cy="65" r="5"
-                  fill="#b3a47e"/>
-
-          <circle cx="245" cy="225" r="7"
-                  fill="#b3a47e"/>
-
-        </svg>
-      </div>
-
-    </section>
-
-    <!-- PORTFOLIO OVERVIEW -->
-
-    <div class="stats">
-      <div class="stat">
-        <strong>03</strong>
-        <span>AI Projects</span>
-      </div>
-
-      <div class="stat">
-        <strong>01</strong>
-        <span>Interactive 3D Game</span>
-      </div>
-
-      <div class="stat">
-        <strong>2026</strong>
-        <span>Creative Portfolio</span>
-      </div>
-    </div>
-
-    <!-- FEATURED GAME -->
-
-    <section id="projects" class="section-space">
-
-      <div class="section-heading">
-        <p class="eyebrow">01 / Featured project</p>
-        <h2>My creative work</h2>
+      <div class="ai-use">
+        <h4>AI Use</h4>
 
         <p>
-          Projects developed throughout AI 101:
-          Generative AI Studio at Alvernia University.
+          ChatGPT assisted with code generation, design
+          implementation, and troubleshooting. I developed
+          the original concept, selected the features,
+          directed the revisions, and reviewed the results.
+          This project taught me that AI-generated code
+          still requires human testing because something
+          that appears complete may not function correctly.
         </p>
       </div>
 
-      <article class="card">
-
-        <!-- Replace this title graphic with an actual
-             game screenshot when it is uploaded. -->
-
-        <div class="thumbnail featured-thumbnail"
-             role="img"
-             aria-label="Growing Thoughts 3D game title graphic">
-          <strong>Growing Thoughts</strong>
-          <span>An interactive greenhouse experience</span>
-        </div>
-
-        <div class="card-content">
-
-          <p class="eyebrow">
-            Final project · 3D game development
-          </p>
-
-          <h2>Growing Thoughts — 3D Game</h2>
-
-          <p>
-            A first-person greenhouse experience combining
-            journaling, mindfulness, exploration, and
-            virtual plant growth.
-          </p>
-
-          <div class="tags">
-            <span class="tag">Game Design</span>
-            <span class="tag">AI-Assisted Coding</span>
-            <span class="tag">3D Development</span>
-            <span class="tag">Playtesting</span>
-          </div>
-
-          <div class="buttons">
-            <a class="button"
-               href="https://vocal-pasca-80c7b4.netlify.app/growingthoughts-web/index.html"
-               target="_blank"
-               rel="noopener noreferrer">
-              Play it
-            </a>
-
-            <a class="button secondary"
-               href="#gameplay">
-              Gameplay preview
-            </a>
-          </div>
-
-          <!-- GAMEPLAY VIDEO -->
-
-          <div id="gameplay" class="media-placeholder">
-            <strong>Gameplay Preview</strong>
-            <p>Gameplay recording will be added here.</p>
-            <p class="note">20–40 second gameplay demonstration</p>
-          </div>
-
-          <!-- DEVELOPMENT PIPELINE -->
-
-          <h3>Development Process</h3>
-
-          <div class="pipeline">
-
-            <div class="pipeline-step">
-              <span class="step-number">01</span>
-              <strong>GDD</strong>
-              <span>
-                Established the concept, goals,
-                environment, and game mechanics.
-              </span>
-            </div>
-
-            <div class="pipeline-step">
-              <span class="step-number">02</span>
-              <strong>Agent Tasks</strong>
-              <span>
-                Organized the development requirements
-                into instructions for an AI coding agent.
-              </span>
-            </div>
-
-            <div class="pipeline-step">
-              <span class="step-number">03</span>
-              <strong>One-Shot V1</strong>
-              <span>
-                Used the initial prompt to generate
-                the first playable version.
-              </span>
-            </div>
-
-            <div class="pipeline-step">
-              <span class="step-number">04</span>
-              <strong>Playtesting</strong>
-              <span>
-                Tested functionality, visuals,
-                interactions, and usability.
-              </span>
-            </div>
-
-            <div class="pipeline-step">
-              <span class="step-number">05</span>
-              <strong>Final Version</strong>
-              <span>
-                Improved the experience, resolved
-                build issues, and published the game.
-              </span>
-            </div>
-
-          </div>
-
-          <!-- DEVELOPMENT EVIDENCE -->
-
-          <div class="media-placeholder">
-            <strong>Game Design Documentation</strong>
-            <p>
-              GDD, agent task list, and development
-              screenshots will be added here.
-            </p>
-          </div>
-
-          <!-- GAME CASE STUDY -->
-
-          <h3>Case Study</h3>
-
-          <p>
-            Growing Thoughts is a 3D game that I created
-            to combine my interests in psychology, mental
-            wellness, and technology. I wanted to create
-            an experience that was different from traditional
-            video games because the purpose was not to compete
-            or win, but to give individuals a space where they
-            could relax, reflect, and interact with their
-            environment. The game takes place inside a
-            greenhouse where users can journal, water plants,
-            and experience virtual growth.
-          </p>
-
-          <p>
-            I began by creating a game design document that
-            explained my ideas, the purpose of the game,
-            and the features I wanted to include. I then
-            organized these ideas into an agent task list
-            and used a detailed prompt to generate the
-            first version. Having an initial playable
-            version allowed me to identify what worked
-            and what needed improvement.
-          </p>
-
-          <p>
-            Throughout development, I made changes to the
-            greenhouse environment, plant visuals, and
-            overall experience. One of my biggest challenges
-            was resolving issues with exporting and building
-            the game. I continued testing and making changes
-            until I was able to publish a working browser
-            version. I also had my IT supervisor playtest
-            the game, and he provided positive feedback
-            about its functionality.
-          </p>
-
-          <div class="ai-use">
-            <h4>AI Use</h4>
-
-            <p>
-              AI assisted with generating code, troubleshooting
-              errors, and implementing features. I developed
-              the original concept, established the requirements,
-              directed the visual changes, and tested the
-              results. I learned that AI-generated code still
-              requires human review because a feature that
-              appears complete may not function correctly.
-            </p>
-          </div>
-
-          <h4>What I Would Do Next</h4>
-
-          <p>
-            In the future, I would add more realistic plants,
-            additional greenhouse customization, improved
-            mobile controls, and more opportunities for users
-            to personalize their wellness experience.
-          </p>
-
-        </div>
-
-      </article>
-
-    </section>
-
-    <!-- ADDITIONAL AI PROJECTS -->
-
-    <section class="section-space" id="additional-projects">
-
-      <div class="section-heading">
-        <p class="eyebrow">02 / Selected projects</p>
-        <h2>Additional AI projects</h2>
-        <p>
-          Exploring different ways artificial intelligence
-          can support creativity and problem-solving.
-        </p>
-      </div>
-
-      <div class="project-grid">
-
-        <!-- MIDTERM APPLICATION -->
-
-        <article class="card">
-
-          <div class="thumbnail"
-               role="img"
-               aria-label="Growing Thoughts journaling application title graphic">
-            <strong>Growing Thoughts</strong>
-            <span>Wellness & journaling application</span>
-          </div>
-
-          <div class="card-content">
-
-            <p class="eyebrow">Midterm MVP</p>
-
-            <h3>Growing Thoughts — App</h3>
-
-            <div class="tags">
-              <span class="tag">App Development</span>
-              <span class="tag">Wellness</span>
-              <span class="tag">UI Design</span>
-            </div>
-
-            <p>
-              A wellness application that allows users
-              to journal, grow virtual plants, earn Leaf
-              Coins, and decorate their own plant room.
-            </p>
-
-            <div class="buttons">
-              <a class="button"
-                 href="https://thought-greenhouse.exactseed7.chatgpt.site"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                Open application
-              </a>
-            </div>
-
-            <h4>Case Study</h4>
-
-            <p>
-              For my midterm project, I wanted to create
-              an application that connected mental wellness
-              with an interactive and rewarding experience.
-              Growing Thoughts was designed around the idea
-              that personal growth can be represented through
-              the growth of a virtual plant. Users can write
-              journal entries, earn Leaf Coins, and customize
-              their own plant room.
-            </p>
-
-            <p>
-              As a psychology student, I was interested in
-              finding a way to make journaling feel more
-              enjoyable rather than something individuals
-              feel obligated to do. I focused on creating
-              a welcoming environment that encouraged
-              users to return to the application and
-              reflect on their experiences.
-            </p>
-
-            <p>
-              This project helped me understand how an
-              original idea can become a working digital
-              prototype, even without extensive experience
-              in traditional application development.
-              It also became the inspiration for my final
-              3D game project.
-            </p>
-
-            <div class="ai-use">
-              <h4>AI Use</h4>
-
-              <p>
-                I used AI to assist with building the
-                prototype, organizing features, and
-                developing the interface. I established
-                the concept, selected the features,
-                and guided the overall design.
-              </p>
-            </div>
-
-            <h4>What I Would Do Next</h4>
-
-            <p>
-              I would improve the mobile experience,
-              expand customization options, and explore
-              secure ways for users to save their
-              personal journal entries.
-            </p>
-
-          </div>
-
-        </article>
-
-        <!-- AI SHORT FILM -->
-
-        <article class="card">
-
-          <div class="thumbnail film-thumbnail"
-               role="img"
-               aria-label="A Mindfulness Escape short film title graphic">
-            <strong>A Mindfulness Escape</strong>
-            <span>AI-assisted short film</span>
-          </div>
-
-          <div class="card-content">
-
-            <p class="eyebrow">Creative media project</p>
-
-            <h3>A Mindfulness Escape for Alvernia Students</h3>
-
-            <div class="tags">
-              <span class="tag">AI Video</span>
-              <span class="tag">Storytelling</span>
-              <span class="tag">Mindfulness</span>
-            </div>
-
-            <p>
-              A short AI-assisted film focused on
-              mindfulness, relaxation, and the importance
-              of taking time for yourself as a college student.
-            </p>
-
-            <div class="buttons">
-              <a class="button"
-                 href="https://gemini.google.com/share/2112a1a726bd?social_preview=true&amp;skid=99fcb613-1435-47b6-a0a2-c1e6504c1631"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                View short film
-              </a>
-            </div>
-
-            <h4>Case Study</h4>
-
-            <p>
-              For this project, I wanted to create a short
-              film that focused on something many college
-              students experience: stress and the difficulty
-              of finding time to relax. I chose mindfulness
-              because of my interests in psychology and
-              holistic wellness. My goal was to create
-              a short visual experience that encouraged
-              students to take a moment for themselves.
-            </p>
-
-            <p>
-              The project allowed me to explore how
-              artificial intelligence can be used as a
-              creative tool for visual storytelling.
-              Rather than focusing only on information,
-              I wanted the film to communicate a feeling
-              through its atmosphere and overall message.
-            </p>
-
-            <p>
-              Creating this film helped me understand
-              that AI can support different forms of
-              communication. It also showed me how
-              technology could be used to create
-              accessible wellness-related content for
-              a specific audience.
-            </p>
-
-            <div class="ai-use">
-              <h4>AI Use</h4>
-
-              <p>
-                I used generative AI to assist with
-                creating the short film. I selected
-                the topic, established the intended
-                audience, and directed the message
-                and creative concept.
-              </p>
-            </div>
-
-            <h4>What I Would Do Next</h4>
-
-            <p>
-              I would create a longer version with
-              additional scenes, calming audio, captions,
-              and more mindfulness exercises specifically
-              designed for college students.
-            </p>
-
-          </div>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- ORIGINAL PSYCHOLOGY RESEARCH -->
-
-    <section class="section-space" id="research">
-
-      <div class="section-heading">
-        <p class="eyebrow">03 / Academic work</p>
-        <h2>Psychology research</h2>
-      </div>
-
-      <article class="card">
-        <div class="card-content">
-
-          <p class="eyebrow">Research proposal</p>
-
-          <h3>Emotion and Time Perception</h3>
-
-          <p>
-            I wrote a research proposal examining how
-            simple emotions can affect how people perceive
-            the passage of time. This project reflects
-            my interests in human consciousness, emotional
-            experiences, and psychological research.
-          </p>
-
-          <div class="tags">
-            <span class="tag">Psychology</span>
-            <span class="tag">Research</span>
-            <span class="tag">Time Perception</span>
-            <span class="tag">Emotion</span>
-          </div>
-
-        </div>
-      </article>
-
-    </section>
-
-    <!-- ABOUT AND RESPONSIBLE AI -->
-
-    <section class="section-space" id="about">
-
-      <div class="section-heading">
-        <p class="eyebrow">04 / About me</p>
-        <h2>The person behind the projects</h2>
-      </div>
-
-      <div class="about-grid">
-
-        <article class="card">
-          <div class="card-content">
-
-            <h3>About & Responsible AI Use</h3>
-
-            <p>
-              My name is Kellyn Rosso, and I am a psychology
-              student at Alvernia University with an interest
-              in mental health, holistic wellness, creativity,
-              and technology. Throughout this semester,
-              I have learned how artificial intelligence
-              can be used for much more than answering
-              questions. I have used AI to develop
-              applications, create a short film, design
-              an interactive game, and bring my own
-              ideas to life.
-            </p>
-
-            <p>
-              I use AI as a tool to support my creativity
-              rather than replace it. I believe it is
-              important to review the information AI
-              provides, test its work, and make changes
-              when something does not meet my expectations.
-              I also recognize the importance of privacy,
-              accuracy, and being transparent about how
-              AI contributes to my projects. My goal is
-              to continue exploring how technology can
-              support psychology and overall well-being.
-            </p>
-
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-content">
-
-            <h3>Skills & Interests</h3>
-
-            <ul class="skills">
-              <li>Psychology</li>
-              <li>Research</li>
-              <li>Prompt Engineering</li>
-              <li>AI-Assisted Development</li>
-              <li>Game Design</li>
-              <li>Application Development</li>
-              <li>Creative Media</li>
-              <li>Canva</li>
-              <li>Communication</li>
-              <li>Active Listening</li>
-              <li>Debugging</li>
-              <li>Information Organization</li>
-              <li>Wireless EEG/ECG Equipment</li>
-              <li>Holistic Wellness</li>
-            </ul>
-
-            <h4>Professional Experience</h4>
-
-            <p>
-              My internship at Zen Holistics allowed
-              me to explore holistic approaches to
-              wellness, conduct research, observe
-              wellness services, and develop
-              promotional materials.
-            </p>
-
-          </div>
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- RESUME BULLETS -->
-
-    <section class="section-space" id="resume">
-
-      <div class="section-heading">
-        <p class="eyebrow">05 / Professional development</p>
-        <h2>AI experience & resume highlights</h2>
-      </div>
-
-      <article class="card">
-        <div class="card-content">
-
-          <ul class="resume-list">
-
-            <li>
-              Developed an interactive 3D browser-based
-              wellness game using AI-assisted coding,
-              game design documentation, and iterative
-              playtesting.
-            </li>
-
-            <li>
-              Designed and developed a journaling
-              application that combines mental wellness,
-              personal reflection, and virtual plant growth.
-            </li>
-
-            <li>
-              Created an AI-assisted short film promoting
-              mindfulness and stress management among
-              college students.
-            </li>
-
-            <li>
-              Applied prompt engineering, debugging,
-              and problem-solving skills to develop
-              and improve functional digital projects.
-            </li>
-
-            <li>
-              Reviewed AI-generated outputs for
-              functionality, accuracy, and alignment
-              with project goals.
-            </li>
-
-          </ul>
-
-        </div>
-      </article>
-
-    </section>
-
-    <!-- FINAL REFLECTION -->
-
-    <section class="section-space" id="reflection">
-
-      <div class="section-heading">
-        <p class="eyebrow">06 / Semester reflection</p>
-        <h2>My growth throughout AI 101</h2>
-      </div>
-
-      <article class="card">
-        <div class="card-content">
-
-          <!-- Replace this paragraph with your
-               personal 300–400 word final reflection. -->
-
-          <p class="pending">
-            Final semester reflection will be added here
-            after completing my personal reflection
-            on the course.
-          </p>
-
-        </div>
-      </article>
-
-    </section>
-
-    <!-- CHANGE LOG -->
-
-    <section class="section-space" id="changelog">
-
-      <div class="section-heading">
-        <p class="eyebrow">07 / Portfolio development</p>
-        <h2>Final update & change log</h2>
-      </div>
-
-      <article class="card">
-        <div class="card-content">
-
-          <h3>Portfolio Updates</h3>
-
-          <ul class="resume-list">
-
-            <li>
-              Redesigned the existing portfolio with
-              a consistent botanical color palette
-              and improved navigation.
-            </li>
-
-            <li>
-              Added Growing Thoughts 3D as the
-              featured final project.
-            </li>
-
-            <li>
-              Added the game development pipeline
-              and project case study.
-            </li>
-
-            <li>
-              Updated the midterm application
-              and added the AI short film.
-            </li>
-
-            <li>
-              Added individual AI Use statements
-              and future development goals.
-            </li>
-
-            <li>
-              Updated the About section and
-              professional resume highlights.
-            </li>
-
-            <li>
-              Added responsive layouts, keyboard
-              focus indicators, descriptive navigation,
-              and accessible image descriptions.
-            </li>
-
-          </ul>
-
-          <h3>Peer Review</h3>
-
-          <p class="pending">
-            Classmate feedback and the two completed
-            peer-review improvements will be documented
-            here after the review is conducted.
-          </p>
-
-          <h3>Remaining Quality Checks</h3>
-
-          <ul>
-            <li>Upload actual project screenshots.</li>
-            <li>Add the gameplay recording.</li>
-            <li>Add GDD and agent task evidence.</li>
-            <li>Complete the final reflection.</li>
-            <li>Complete Prompt 15 and classmate review.</li>
-            <li>Test project links and mobile layout.</li>
-          </ul>
-
-        </div>
-      </article>
-
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-
-      <p class="brand">Kellyn Rosso.</p>
+      <h4>What I Would Do Next</h4>
 
       <p>
-        Psychology · Technology · Creativity · Wellness
+        I would improve the botanical detail, introduce
+        greenhouse decorating and plant propagation, and
+        verify mobile accessibility. I would also explore
+        optional structured goals while maintaining the
+        relaxing, open-ended nature of the game.
       </p>
-
-      <p>
-        Alvernia University | AI 101 Generative AI Studio
-      </p>
-
-      <p>
-        Fall 2026 Student Portfolio
-      </p>
-
-      <a href="#home">Back to top ↑</a>
 
     </div>
-  </footer>
+  </article>
+</section>
+
+<!-- ADDITIONAL AI PROJECTS -->
+
+<section class="section-space" id="additional-projects">
+
+  <div class="section-heading">
+    <p class="eyebrow">02 / Selected projects</p>
+    <h2>Additional AI projects</h2>
+    <p>
+      Exploring different ways artificial intelligence
+      can support creativity and problem-solving.
+    </p>
+  </div>
+
+  <div class="project-grid">
+
+    <!-- MIDTERM APPLICATION -->
+
+    <article class="card">
+
+      <img class="project-image"
+           src="app-thumbnail.jpg"
+           loading="lazy"
+           alt="Growing Thoughts journaling app showing a virtual greenhouse, mood check-in, and reflection categories">
+
+      <div class="card-content">
+
+        <p class="eyebrow">Midterm MVP</p>
+
+        <h3>Growing Thoughts — App</h3>
+
+        <div class="tags">
+          <span class="tag">App Development</span>
+          <span class="tag">Wellness</span>
+          <span class="tag">UI Design</span>
+        </div>
+
+        <p>
+          A wellness application that allows users to
+          journal, grow virtual plants, earn Leaf Coins,
+          and decorate their own plant room.
+        </p>
+
+        <div class="buttons">
+
+          <a class="button"
+             href="https://kellynrosso.github.io/ai101-midterm/"
+             target="_blank" rel="noopener noreferrer">
+            Open application
+          </a>
+
+          <a class="button secondary"
+             href="https://thought-greenhouse.exactseed7.chatgpt.site"
+             target="_blank" rel="noopener noreferrer">
+            Original prototype
+          </a>
+
+        </div>
+
+        <h4>Case Study</h4>
+
+        <p>
+          For my midterm project, I wanted to create an
+          application that connected mental wellness with
+          an interactive and rewarding experience. Growing
+          Thoughts was designed around the idea that
+          personal growth can be represented through the
+          growth of a virtual plant. Users can write
+          journal entries, earn Leaf Coins, and customize
+          their own plant room.
+        </p>
+
+        <p>
+          As a psychology student, I was interested in
+          finding a way to make journaling feel more
+          enjoyable rather than something individuals
+          feel obligated to do. I focused on creating
+          a welcoming environment that encouraged users
+          to return to the application and reflect on
+          their experiences.
+        </p>
+
+        <p>
+          This project helped me understand how an
+          original idea can become a working digital
+          prototype, even without extensive experience
+          in traditional application development.
+          It also became the inspiration for my final
+          3D game project.
+        </p>
+
+        <div class="ai-use">
+          <h4>AI Use</h4>
+          <p>
+            I used AI to assist with building the prototype,
+            organizing features, and developing the interface.
+            I established the concept, selected the features,
+            and guided the overall design.
+          </p>
+        </div>
+
+        <h4>What I Would Do Next</h4>
+
+        <p>
+          I would improve the mobile experience, expand
+          customization options, and explore secure ways
+          for users to save their personal journal entries.
+        </p>
+
+      </div>
+    </article>
+
+    <!-- AI SHORT FILM -->
+
+    <article class="card">
+
+      <img class="project-image film-image"
+           src="film-thumbnail.webp"
+           loading="lazy"
+           alt="A student sitting beside a laptop and books in a warm, sunlit room surrounded by plants">
+
+      <div class="card-content">
+
+        <p class="eyebrow">Creative media project</p>
+
+        <h3>A Mindfulness Escape for Alvernia Students</h3>
+
+        <div class="tags">
+          <span class="tag">AI Video</span>
+          <span class="tag">Storytelling</span>
+          <span class="tag">Mindfulness</span>
+        </div>
+
+        <p>
+          A short AI-assisted film focused on mindfulness,
+          relaxation, and the importance of taking time
+          for yourself as a college student.
+        </p>
+
+        <div class="buttons">
+
+          <a class="button"
+             href="https://gemini.google.com/share/2112a1a726bd?social_preview=true&amp;skid=99fcb613-1435-47b6-a0a2-c1e6504c1631"
+             target="_blank" rel="noopener noreferrer">
+            View short film
+          </a>
+
+        </div>
+
+        <h4>Case Study</h4>
+
+        <p>
+          For this project, I wanted to create a short
+          film that focused on something many college
+          students experience: stress and the difficulty
+          of finding time to relax. I chose mindfulness
+          because of my interests in psychology and
+          holistic wellness. My goal was to create
+          a short visual experience that encouraged
+          students to take a moment for themselves.
+        </p>
+
+        <p>
+          The project allowed me to explore how artificial
+          intelligence can be used as a creative tool
+          for visual storytelling. Rather than focusing
+          only on information, I wanted the film to
+          communicate a feeling through its atmosphere
+          and overall message.
+        </p>
+
+        <p>
+          Creating this film helped me understand that
+          AI can support different forms of communication.
+          It also showed me how technology could be
+          used to create wellness-related content for
+          a specific audience.
+        </p>
+
+        <div class="ai-use">
+          <h4>AI Use</h4>
+          <p>
+            I used generative AI to assist with creating
+            the short film. I selected the topic,
+            established the intended audience, and
+            directed the message and creative concept.
+          </p>
+        </div>
+
+        <h4>What I Would Do Next</h4>
+
+        <p>
+          I would create a longer version with additional
+          scenes, calming audio, captions, and more
+          mindfulness exercises specifically designed
+          for college students.
+        </p>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PSYCHOLOGY RESEARCH -->
+
+<section class="section-space" id="research">
+
+  <div class="section-heading">
+    <p class="eyebrow">03 / Academic work</p>
+    <h2>Psychology research</h2>
+  </div>
+
+  <article class="card">
+    <div class="card-content">
+
+      <p class="eyebrow">Research proposal</p>
+
+      <h3>Emotion and Time Perception</h3>
+
+      <p>
+        I wrote a research proposal examining how simple
+        emotions can affect how people perceive the passage
+        of time. This project reflects my interests in
+        human consciousness, emotional experiences, and
+        psychological research.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Psychology</span>
+        <span class="tag">Research</span>
+        <span class="tag">Time Perception</span>
+        <span class="tag">Emotion</span>
+      </div>
+
+    </div>
+  </article>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section-space" id="about">
+
+  <div class="section-heading">
+    <p class="eyebrow">04 / About me</p>
+    <h2>The person behind the projects</h2>
+  </div>
+
+  <div class="about-grid">
+
+    <article class="card">
+      <div class="card-content">
+
+        <h3>About &amp; Responsible AI Use</h3>
+
+        <p>
+          My name is Kellyn Rosso, and I am a psychology
+          student at Alvernia University with an interest
+          in mental health, holistic wellness, creativity,
+          and technology. Throughout this semester,
+          I have learned how artificial intelligence can
+          be used for much more than answering questions.
+          I have used AI to develop applications, create
+          a short film, design an interactive game, and
+          bring my own ideas to life.
+        </p>
+
+        <p>
+          I use AI as a tool to support my creativity
+          rather than replace it. I believe it is important
+          to review the information AI provides, test its
+          work, and make changes when something does not
+          meet my expectations. I also recognize the
+          importance of privacy, accuracy, and being
+          transparent about how AI contributes to my
+          projects. My goal is to continue exploring
+          how technology can support psychology and
+          overall well-being.
+        </p>
+
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-content">
+
+        <h3>Skills &amp; Interests</h3>
+
+        <ul class="skills">
+          <li>Psychology</li>
+          <li>Research</li>
+          <li>Prompt Engineering</li>
+          <li>AI-Assisted Development</li>
+          <li>Godot</li>
+          <li>Game Design</li>
+          <li>Application Development</li>
+          <li>Creative Media</li>
+          <li>Canva</li>
+          <li>Communication</li>
+          <li>Active Listening</li>
+          <li>Debugging</li>
+          <li>Information Organization</li>
+          <li>Wireless EEG/ECG Equipment</li>
+          <li>Holistic Wellness</li>
+        </ul>
+
+        <h4>Professional Experience</h4>
+
+        <p>
+          My internship at Zen Holistics allowed me
+          to explore holistic approaches to wellness,
+          conduct research, observe wellness services,
+          and develop promotional materials.
+        </p>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- RESUME -->
+
+<section class="section-space" id="resume">
+
+  <div class="section-heading">
+    <p class="eyebrow">05 / Professional development</p>
+    <h2>AI experience &amp; resume highlights</h2>
+  </div>
+
+  <article class="card">
+    <div class="card-content">
+
+      <ul class="resume-list">
+
+        <li>
+          Developed an interactive 3D browser-based wellness
+          game using Godot, AI-assisted coding, game design
+          documentation, and iterative playtesting.
+        </li>
+
+        <li>
+          Designed and developed a journaling application
+          that combines mental wellness, personal reflection,
+          and virtual plant growth.
+        </li>
+
+        <li>
+          Created an AI-assisted short film promoting
+          mindfulness and stress management among
+          college students.
+        </li>
+
+        <li>
+          Applied prompt engineering, debugging, and
+          problem-solving skills to develop and improve
+          functional digital projects.
+        </li>
+
+        <li>
+          Reviewed AI-generated outputs for functionality,
+          accuracy, and alignment with project goals.
+        </li>
+
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<!-- FINAL REFLECTION -->
+
+<section class="section-space" id="reflection">
+
+  <div class="section-heading">
+    <p class="eyebrow">06 / Semester reflection</p>
+    <h2>My growth throughout AI 101</h2>
+  </div>
+
+  <article class="card">
+    <div class="card-content">
+
+      <!-- ADD PERSONAL REFLECTION HERE -->
+
+      <p class="pending">
+        Final semester reflection will be added here
+        after completing my personal reflection on
+        the course.
+      </p>
+
+    </div>
+  </article>
+</section>
+
+<!-- CHANGE LOG -->
+
+<section class="section-space" id="changelog">
+
+  <div class="section-heading">
+    <p class="eyebrow">07 / Portfolio development</p>
+    <h2>Final update &amp; change log</h2>
+  </div>
+
+  <article class="card">
+    <div class="card-content">
+
+      <h3>Portfolio Updates</h3>
+
+      <ul class="resume-list">
+
+        <li>
+          Redesigned the existing portfolio using a
+          consistent botanical color palette and
+          improved navigation.
+        </li>
+
+        <li>
+          Added Growing Thoughts 3D as the featured
+          final project with a playable browser link.
+        </li>
+
+        <li>
+          Added a 30-second gameplay recording and
+          actual project screenshots.
+        </li>
+
+        <li>
+          Added the game design document, agent tasks,
+          development pipeline, and game controls.
+        </li>
+
+        <li>
+          Updated the midterm application and added
+          the AI mindfulness short film.
+        </li>
+
+        <li>
+          Added project case studies, individual AI Use
+          statements, and future development goals.
+        </li>
+
+        <li>
+          Updated the About section and professional
+          resume highlights.
+        </li>
+
+        <li>
+          Added responsive layouts, descriptive image
+          alt text, keyboard focus indicators, and
+          accessible navigation.
+        </li>
+
+      </ul>
+
+      <h3>Peer Review</h3>
+
+      <!-- ADD TWO ACTUAL PEER REVIEW FIXES HERE -->
+
+      <p class="pending">
+        Classmate feedback and the two completed
+        peer-review improvements will be documented
+        here after the review is conducted.
+      </p>
+
+    </div>
+  </article>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <p class="brand">Kellyn Rosso.</p>
+
+    <p>
+      Psychology · Technology · Creativity · Wellness
+    </p>
+
+    <p>
+      Alvernia University | AI 101 Generative AI Studio
+    </p>
+
+    <p>Fall 2026 Student Portfolio</p>
+
+    <a href="#home">Back to top ↑</a>
+
+  </div>
+</footer>
 
 </body>
 </html>
